@@ -1,0 +1,5 @@
+# DOMAIN comes from .env. Caddy gets and renews the HTTPS certificate itself.
+{$DOMAIN:localhost} {
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy app:8000
+}
